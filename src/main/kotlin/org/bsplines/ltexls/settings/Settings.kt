@@ -33,6 +33,7 @@ data class Settings(
   private val _latexCommands: Map<String, String>? = null,
   private val _latexEnvironments: Map<String, String>? = null,
   private val _markdownNodes: Map<String, String>? = null,
+  private val _markdownMath: Boolean? = null,
   private val _enablePickyRules: Boolean? = null,
   private val _motherTongueShortCode: String? = null,
   private val _preferredVariants: List<String>? = null,
@@ -92,6 +93,12 @@ data class Settings(
     get() = (this._latexEnvironments ?: mapOf())
   val markdownNodes: Map<String, String>
     get() = (this._markdownNodes ?: mapOf())
+
+  // Whether `$...$` and `$$...$$` are parsed as TeX math in the Markdown family
+  // (ltex.markdown.math), or null if it is not set: the default then depends on
+  // the language (see MarkdownAnnotatedTextBuilder).
+  val markdownMath: Boolean?
+    get() = this._markdownMath
   val enablePickyRules: Boolean
     get() = (this._enablePickyRules ?: false)
   val motherTongueShortCode: String
@@ -382,6 +389,7 @@ data class Settings(
         convertJsonObjectToMapOfStrings(
           getSettingFromJsonAsJsonObject(jsonSettings, "markdown.nodes"),
         )
+      val markdownMath: Boolean? = getSettingFromJsonAsBoolean(jsonSettings, "markdown.math")
       val enablePickyRules: Boolean? =
         getSettingFromJsonAsBoolean(jsonSettings, "additionalRules.enablePickyRules")
       val motherTongueShortCode: String? =
@@ -484,6 +492,7 @@ data class Settings(
         latexCommands,
         latexEnvironments,
         markdownNodes,
+        markdownMath,
         enablePickyRules,
         motherTongueShortCode,
         preferredVariants,
